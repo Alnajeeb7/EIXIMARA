@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | EIXIMARA Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Smooth Scroll & Animations -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <div class="page-transition">
+        <div class="transition-logo">>_ EIXIMARA</div>
+    </div>
+
+    <!-- Master Background Video -->
+    <video
+      class="hero-video"
+      id="hero-video"
+      muted
+      playsinline
+      autoplay
+      loop
+      src="2.mp4"
+    ></video>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-wrapper">
+        <div class="cursor-dot"></div>
+        <div class="cursor-ring"></div>
+    </div>
+
+
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-prefix">>_</span> EIXIMARA
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#services" class="nav-link">Operation</a></li>
+                    <li><a href="index.html#work" class="nav-link">Projects</a></li>
+                    <li><a href="ecosystems.html" class="nav-link">Ecosystems</a></li>
+            <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-cta">
+                <a href="contact.html" class="btn btn-outline">[ Share Your Idea ]</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="subpage-hero">
+            <div class="container">
+                <span class="overline reveal">[ SECURE CHANNEL ]</span>
+                <h1 class="hero-title reveal">Contact <span class="accent">Us.</span></h1>
+                <p class="hero-subtitle reveal" style="color: #a8ffcc;">Discuss your project requirements with our development team. We provide 
+                    technical consultations and detailed project roadmaps.</p>
+            </div>
+        </section>
+
+        <!-- Section 1.5: Transmission Protocol (NEW) -->
+        <section class="transmission-protocol reveal" style="padding: 80px 0;">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title"><span class="accent">//</span> PROJECT WORKFLOW</h2>
+                    <p class="section-subtitle">Our process from initial inquiry to project delivery.</p>
+                </div>
+
+                <div class="standards-grid">
+                    <div class="standard-card reveal">
+                        <span class="step-num"
+                            style="display: block; margin-bottom: 20px; font-weight: 800; color: var(--primary-accent);">01</span>
+                        <h3>Initial Review</h3>
+                        <p>After you submit your inquiry, our team reviews the 
+                            technical requirements and current project capacity to 
+                            ensure a good fit.</p>
+                    </div>
+                    <div class="standard-card reveal">
+                        <span class="step-num"
+                            style="display: block; margin-bottom: 20px; font-weight: 800; color: var(--primary-accent);">02</span>
+                        <h3>Technical Consultation</h3>
+                        <p>We schedule a meeting to discuss technical specifics, including 
+                            data requirements, user scale, and long-term goals. 
+                            We prioritize clear communication and technical feasibility.</p>
+                    </div>
+                    <div class="standard-card reveal">
+                        <span class="step-num"
+                            style="display: block; margin-bottom: 20px; font-weight: 800; color: var(--primary-accent);">03</span>
+                        <h3>Project Proposal</h3>
+                        <p>We provide a technical roadmap outlining the recommended 
+                            stack, timeline, and resources required to build a 
+                            stable and functional application.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-full">
+            <div class="container">
+                <div class="contact-content-wrapper no-grid-mobile">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" placeholder="Email Address" required>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <select id="project-type" name="project-type">
+                                    <option value="" disabled selected>Project Type</option>
+                                    <option value="student-portfolio">Student Portfolio</option>
+                                    <option value="professional-portfolio">Professional Portfolio</option>
+                                    <option value="technical-project">Technical Project</option>
+                                    <option value="shops">E-commerce / Shops</option>
+                                    <option value="b2b">B2B Web Solutions</option>
+                                    <option value="general">General Web Development</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="budget" name="budget" placeholder="Estimated Budget">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="What are we building?" rows="4"
+                                required></textarea>
+                        </div>
+                        <div class="form-submit">
+                            <button type="submit" class="btn btn-outline large" id="submit-btn">[ Send Message
+                                &rarr; ]</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="trust-sections reveal"
+                style="margin-top: 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div class="philosophy-card">
+                    <h4 class="accent">NDA FIRST</h4>
+                    <p style="font-size: 0.8rem; margin-top: 10px;">We prioritize client 
+                        confidentiality and are open to standard non-disclosure 
+                        agreements before discussing project details.</p>
+                </div>
+                <div class="philosophy-card">
+                    <h4 class="accent">DATA SECURITY</h4>
+                    <p style="font-size: 0.8rem; margin-top: 10px;">Our development 
+                        process focuses on data security and standard 
+                        protection protocols by default.</p>
+                </div>
+            </div>
+
+            <div class="philosophy-card reveal" style="max-width: 600px; margin: 0 auto;">
+              <div class="card-bracket"></div>
+              <h3 class="card-title">Project Readiness</h3>
+              <p class="card-text">
+                Currently accepting inquiries for upcoming development cycles. Our team maintains regular synchronization to ensure consistent project progress.
+              </p>
+              <div class="card-meta">
+                <span>hello@eiximara.dev</span>
+                <span class="pulse-dot"></span>
+              </div>
+            </div>
+            </div>
+            </div>
+        </section>
+        <!-- Section 3: Operating Status (NEW) -->
+        <section class="operating-status reveal"
+            style="padding: 100px 0; background: linear-gradient(to bottom, transparent, rgba(0, 255, 204, 0.05));">
+            <div class="container">
+                <div class="grid-reveal">
+                    <div class="asymmetrical-block reveal">
+                        <h2 class="section-title"><br><span class="accent">Project Management.</span></h2>
+                        <div class="culture-content" style="margin-top: 30px;">
+                            <p class="culture-text">We utilize efficient development 
+                                workflows to ensure consistent progress. Our 
+                                communication remains transparent, providing regular 
+                                updates and clear technical documentation 
+                                throughout the development cycle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 EIXIMARA. All rights reserved.</p>
+                <p>Built for reliability.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

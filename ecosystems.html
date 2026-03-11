@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services | EIXIMARA Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Smooth Scroll & Animations -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  </head>
+
+  <body>
+    <div class="noise-overlay"></div>
+    <div class="page-transition">
+      <div class="transition-logo">>_ EIXIMARA</div>
+    </div>
+
+    <!-- Master Background Video -->
+    <video
+      class="hero-video"
+      id="hero-video"
+      muted
+      playsinline
+      autoplay
+      loop
+      src="2.mp4"
+    ></video>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-wrapper">
+      <div class="cursor-dot"></div>
+      <div class="cursor-ring"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <span class="logo-prefix">>_</span> EIXIMARA
+        </a>
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-list">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li>
+              <a href="index.html#services" class="nav-link">Operation</a>
+            </li>
+            <li><a href="index.html#work" class="nav-link">Projects</a></li>
+            <li><a href="ecosystems.html" class="nav-link active">Services</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </div>
+        <div class="nav-cta">
+          <a href="contact.html" class="btn btn-outline">[ Share Your Idea ]</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span class="bar"></span><span class="bar"></span
+          ><span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <section class="subpage-hero">
+        <div class="container">
+          <span class="overline reveal">[ OPERATIONAL SCOPE ]</span>
+          <h1 class="hero-title reveal">
+            Core <span class="accent">Services.</span>
+          </h1>
+          <p class="hero-subtitle reveal" style="color: #a8ffcc;">
+            Functional and scalable web applications for professional and academic requirements.
+            Clear communication. Functional engineering.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 1.5: Editorial Mission (NEW) -->
+      <section
+        class="editorial-mission reveal"
+        style="
+          padding: 60px 0;
+          border-top: 1px solid rgba(255, 255, 255, 0.05);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        "
+      >
+        <div class="container">
+          <div class="grid-reveal">
+            <div class="asymmetrical-block reveal">
+                <h2 class="section-title">
+                  Professional <br /><span class="accent">Reliability.</span>
+                </h2>
+              <div class="culture-content" style="margin-top: 30px">
+                  <p class="culture-text">
+                    We focus on building functional digital solutions that meet 
+                    professional standards. Whether it's a hackathon platform 
+                    requiring reliable data handling or a professional 
+                    portfolio for a career transition, we prioritize stability. 
+                    Every project is optimized for performance, 
+                    security, and clarity.
+                  </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blog-list">
+        <div class="container">
+          <div class="blog-grid wide-grid">
+            <!-- Solution 1: Event Systems -->
+            <article class="blog-card reveal">
+              <div class="blog-tag-row">
+                <span class="blog-tag">[ EVENT_PLATFORMS ]</span>
+                <span class="blog-date">TYPE: WEB_APPLICATION</span>
+              </div>
+              <h3 class="blog-title">
+                Event Management Platforms
+              </h3>
+              <p class="blog-excerpt">
+                Built for consistent user access. Features include 
+                registration, attendee management, and real-time updates. 
+                Optimized for stability during peak registrations.
+              </p>
+              <ul class="service-list" style="margin-top: 20px; font-size: 0.8rem;">
+                <li>Real-time data updates</li>
+                <li>Automated registration workflows</li>
+                <li>Responsive mobile-first architecture</li>
+              </ul>
+            </article>
+
+            <!-- Solution 2: Hackathon Engines -->
+            <article class="blog-card reveal">
+              <div class="blog-tag-row">
+                <span class="blog-tag">[ HACK_MANAGEMENT ]</span>
+                <span class="blog-date">TYPE: LOGIC_DRIVEN</span>
+              </div>
+              <h3 class="blog-title">
+                Hackathon Management Systems
+              </h3>
+              <p class="blog-excerpt">
+                Submission and evaluation infrastructure for technical events. 
+                Includes team management, project submission, and judging 
+                interfaces. Focused on clarity and functional accuracy.
+              </p>
+              <ul class="service-list" style="margin-top: 20px; font-size: 0.8rem;">
+                <li>Judging and scoring interfaces</li>
+                <li>Project submission pipelines</li>
+                <li>Team management tools</li>
+              </ul>
+            </article>
+
+            <!-- Solution 3: Professional Identity -->
+            <article class="blog-card reveal">
+              <div class="blog-tag-row">
+                <span class="blog-tag">[ PROF_PORTFOLIO ]</span>
+                <span class="blog-date">TYPE: PERFORMANCE</span>
+              </div>
+              <h3 class="blog-title">
+                Professional Portfolios
+              </h3>
+              <p class="blog-excerpt">
+                Professional web presences for engineers, developers, and 
+                technical leaders. Optimized for loading speed, mobile 
+                responsiveness, and technical clarity. Designed to 
+                present expertise effectively.
+              </p>
+              <ul class="service-list" style="margin-top: 20px; font-size: 0.8rem;">
+                <li>Optimized performance scores</li>
+                <li>Clear technical narrative layouts</li>
+                <li>Cross-device compatibility</li>
+              </ul>
+            </article>
+
+            <!-- Solution 4: Student Portfolios -->
+            <article class="blog-card reveal">
+              <div class="blog-tag-row">
+                <span class="blog-tag">[ PROJECT_SHOWCASE ]</span>
+                <span class="blog-date">TYPE: STANDARD</span>
+              </div>
+              <h3 class="blog-title">
+                Student and Entry-Level Portfolios
+              </h3>
+              <p class="blog-excerpt">
+                Functional and clean portfolio packages for emerging 
+                talent. Focused on accessibility, clear code 
+                presentations, and project highlights. Built to 
+                provide a professional technical overview.
+              </p>
+              <ul class="service-list" style="margin-top: 20px; font-size: 0.8rem;">
+                <li>Project showcase optimization</li>
+                <li>Integrated technical stack labeling</li>
+                <li>Automated deployment & hosting assistance</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Section 3: Newsletter (NEW) -->
+      <section
+        class="newsletter-section reveal"
+        style="
+          padding: 100px 0;
+        "
+      >
+        <div class="container">
+          <div
+            class="contact-terminal reveal"
+            style="max-width: 800px; margin: 0 auto"
+          >
+                    <div class="philosophy-card reveal" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                        <div class="card-bracket"></div>
+                        <h3 class="card-title">System Broadcast</h3>
+                        <p class="card-text">
+                          Join over 2,500+ CTOs and founders receiving weekly
+                             intelligence on engineering architecture and
+                                       product strategy.
+                        </p>
+                        <div class="card-meta" style="justify-content: center;">
+                            <span>STATUS: LIVE INTEL NETWORK</span>
+                            <span class="pulse-dot"></span>
+                        </div>
+                    </div>
+
+              <div style="padding: 40px; text-align: center">
+                <p
+                  style="
+                    color: var(--text-secondary);
+                    margin-bottom: 30px;
+                    font-size: 1.1rem;
+                    line-height: 1.6;
+                  "
+                >
+                  Join our network to receive practical updates on web 
+                  development. We share development insights, performance 
+                  best practices, and project management tips.
+                </p>
+                <form
+                  class="newsletter-form"
+                  style="
+                    display: flex;
+                    gap: 10px;
+                    justify-content: center;
+                    max-width: 500px;
+                    margin: 0 auto;
+                  "
+                >
+                  <input
+                    type="email"
+                    placeholder="root@your-domain.com"
+                    style="
+                      flex: 1;
+                      background: rgba(255, 255, 255, 0.05);
+                      border: 1px solid rgba(255, 255, 255, 0.1);
+                      padding: 12px 20px;
+                      color: white;
+                    "
+                    required
+                  />
+                  <button
+                    type="submit"
+                    class="btn btn-outline"
+                    style="white-space: nowrap"
+                  >
+                    [ Subscribe &rarr; ]
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2025 EIXIMARA. All rights reserved.</p>
+          <p>Built for reliability.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,823 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>BuildYourPortfolio</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#e3dbd3",
+              "background-light": "#caceca",
+              navy: "#0a2143",
+              whatsapp: "#25D366",
+            },
+            fontFamily: {
+              display: ["Noto Serif", "serif"],
+              sans: ["Noto Sans", "sans-serif"],
+            },
+            boxShadow: {
+              whisper: "0 10px 30px -10px rgba(10, 33, 67, 0.08)",
+              glass: "0 12px 40px 0 rgba(31, 38, 135, 0.12)",
+              premium: "0 20px 50px -12px rgba(10, 33, 67, 0.25)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Shimmer Animation */
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .shimmer-effect {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .shimmer-effect::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        animation: shimmer 2.5s infinite;
+      }
+
+      /* Reveal Base */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      #squares-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+        background: #f3e5d8;
+      }
+
+      canvas #squaresCanvas {
+        display: block;
+      }
+
+      /* Custom Button Feedback */
+      .btn-press:active {
+        transform: scale(0.95);
+      }
+
+      .input-focus-effect:focus {
+        transform: translateY(-2px);
+      }
+
+      /* Header Underline Animation */
+      .nav-link {
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -2px;
+        left: 0;
+        background-color: currentColor;
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-background-light font-sans text-navy antialiased overflow-x-hidden selection:bg-primary selection:text-navy"
+  >
+    <!-- Top Alert Bar with Shimmer -->
+    <div
+      class="fixed top-0 left-0 w-full z-50 bg-navy text-primary text-[10px] md:text-xs font-medium tracking-widest uppercase text-center py-2 px-4 shadow-sm shimmer-effect"
+    >
+      BuildYourPortfolio: Demand is already high. Secure one of the few
+      remaining places for Q1 2026
+    </div>
+
+    <header
+      id="main-nav"
+      class="fixed top-[32px] w-full z-40 transition-all duration-500 transform -translate-y-full opacity-0"
+    >
+      <div class="mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <nav
+          class="relative flex items-center justify-between px-6 py-4 rounded-xl bg-white/80 backdrop-blur-md border border-white/50 shadow-glass max-w-7xl mx-auto"
+        >
+          <div class="flex items-center gap-3 group cursor-pointer">
+            <span
+              class="material-symbols-outlined text-navy text-3xl transition-transform duration-500 group-hover:rotate-[360deg]"
+              >diamond</span
+            >
+            <span
+              class="font-display font-bold text-xl tracking-tight text-navy"
+              >BuildYourPortfolio</span
+            >
+          </div>
+          <div class="hidden md:flex items-center gap-8">
+            <a
+              class="nav-link text-xs font-medium text-navy/80 hover:text-navy transition-colors italic"
+              href="#"
+              >Affordable today, impactful forever.</a
+            >
+          </div>
+          <div class="flex items-center gap-4">
+            <button
+              onclick="scrollToContact()"
+              class="btn-press hidden md:flex items-center justify-center h-10 px-6 rounded-lg bg-primary text-navy text-sm font-bold tracking-wide hover:bg-navy hover:text-white transition-all duration-300"
+            >
+              Enquire Slots
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="relative flex flex-col">
+      <!-- HERO SECTION (CENTERED RECTANGLE) -->
+      <section
+        class="relative w-full min-h-screen flex items-center pt-32 pb-20 overflow-hidden"
+      >
+        <div id="squares-container">
+          <canvas id="squaresCanvas"></canvas>
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-[#f3e5d8]/40 to-transparent"
+          ></div>
+        </div>
+
+        <div
+          class="relative z-10 w-full max-w-7xl mx-auto px-4 flex items-center justify-center h-full"
+        >
+          <div
+            id="hero-card"
+            class="max-w-4xl bg-transparent backdrop-blur-md border border-white/40 py-12 px-10 md:px-20 rounded-2xl shadow-glass transform translate-y-12 opacity-0 transition-all duration-1000"
+          >
+            <div class="flex flex-col items-center text-center gap-6">
+              <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/50 border border-white w-fit"
+              >
+                <span class="w-2 h-2 rounded-full bg-navy animate-pulse"></span>
+                <span
+                  class="text-[10px] font-bold uppercase tracking-[0.2em] text-navy/70"
+                  >Limited Availability</span
+                >
+              </div>
+              <h1
+                id="hero-title"
+                class="font-display text-5xl md:text-8xl font-light text-navy leading-[1.1] tracking-tight"
+              >
+                Craft Your <br />
+                <span class="font-normal italic">Legacy</span>
+              </h1>
+              <p
+                class="hero-text text-lg md:text-xl text-navy/80 font-light max-w-3xl leading-relaxed opacity-0"
+              >
+                Affordable today, impactful forever — your customized portfolio,
+                designed for impact.
+              </p>
+              <div class="pt-6 hero-text opacity-0">
+                <button
+                  id="magnetic-btn"
+                  onclick="scrollToContact()"
+                  class="btn-press group relative flex items-center gap-4 h-16 px-10 rounded-xl bg-navy text-primary text-base font-medium tracking-wide hover:shadow-premium transition-all"
+                >
+                  <span>Begin the Process</span>
+                  <span
+                    class="material-symbols-outlined group-hover:translate-x-2 transition-transform duration-300"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICE TIERS -->
+      <section
+        class="relative py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+      >
+        <div class="text-center mb-16 reveal">
+          <h2 class="font-display text-4xl md:text-5xl text-navy mb-4">
+            Service Tiers
+          </h2>
+          <p class="text-navy/60 max-w-lg mx-auto font-light">
+            Choose the level of distinction appropriate for your career stage.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-stretch">
+          <!-- Tier 1 -->
+          <div
+            class="tier-card group relative bg-white rounded-2xl p-10 shadow-whisper hover:shadow-premium transition-all duration-500 flex flex-col opacity-0"
+          >
+            <div
+              class="h-14 w-14 rounded-xl bg-background-light/30 flex items-center justify-center mb-8 text-navy transition-transform duration-500 group-hover:scale-110 group-hover:bg-primary/40"
+            >
+              <span class="material-symbols-outlined text-3xl">person</span>
+            </div>
+            <h3 class="font-display text-2xl text-navy mb-4 leading-tight">
+              Starter Presence
+            </h3>
+            <p class="text-4xl font-bold text-navy mb-6">₹999</p>
+            <ul class="space-y-4 mb-8 text-sm text-navy/70 flex-grow">
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Clean, static single-page portfolio</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Basic bio and contact integration</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Lightweight, easy-to-maintain structure</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Quick setup for basic online presence</span>
+              </li>
+            </ul>
+            <p class="text-[11px] text-navy/50 italic mb-8 leading-relaxed">
+              Note: Perfect for students, freelancers starting out, or anyone
+              who wants a straightforward showcase.
+            </p>
+            <button
+              onclick="scrollToContact()"
+              class="btn-press w-full py-4 rounded-xl bg-[#e5e0d9] text-navy font-bold text-xs uppercase tracking-widest hover:bg-navy hover:text-white transition-all duration-300"
+            >
+              Check Eligibility & Quote
+            </button>
+          </div>
+          <!-- Tier 2 -->
+          <div
+            class="tier-card group relative bg-white rounded-2xl p-10 shadow-whisper hover:shadow-premium transition-all duration-500 flex flex-col ring-2 ring-primary/20 opacity-0 scale-105 z-10"
+          >
+            <div
+              class="absolute top-0 right-0 bg-navy text-primary text-[10px] font-bold px-4 py-1.5 rounded-bl-xl rounded-tr-2xl tracking-[0.2em] uppercase shimmer-effect"
+            >
+              Most Popular
+            </div>
+            <div
+              class="h-14 w-14 rounded-xl bg-background-light/30 flex items-center justify-center mb-8 text-navy transition-transform duration-500 group-hover:rotate-12 group-hover:bg-primary/40"
+            >
+              <span class="material-symbols-outlined text-3xl">stars</span>
+            </div>
+            <h3 class="font-display text-2xl text-navy mb-4 leading-tight">
+              Customized Showcase
+            </h3>
+            <p class="text-4xl font-bold text-navy mb-6">₹1699</p>
+            <ul class="space-y-4 mb-8 text-sm text-navy/70 flex-grow">
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Everything in Tier One</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Enhanced design elements</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Interactive sections</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Unlimited customization support</span>
+              </li>
+            </ul>
+            <p class="text-[11px] text-navy/50 italic mb-8 leading-relaxed">
+              Note: Ideal for freelancers and creators who want a polished,
+              personalized portfolio.
+            </p>
+            <button
+              onclick="scrollToContact()"
+              class="btn-press w-full py-4 rounded-xl bg-[#e5e0d9] text-navy font-bold text-xs uppercase tracking-widest hover:bg-navy hover:text-white transition-all duration-300"
+            >
+              Check Eligibility & Quote
+            </button>
+          </div>
+          <!-- Tier 3 -->
+          <div
+            class="tier-card group relative bg-white rounded-2xl p-10 shadow-whisper hover:shadow-premium transition-all duration-500 flex flex-col opacity-0"
+          >
+            <div
+              class="h-14 w-14 rounded-xl bg-background-light/30 flex items-center justify-center mb-8 text-navy transition-transform duration-500 group-hover:scale-110 group-hover:bg-primary/40"
+            >
+              <span class="material-symbols-outlined text-3xl">diamond</span>
+            </div>
+            <h3 class="font-display text-2xl text-navy mb-4 leading-tight">
+              Professional Package
+            </h3>
+            <p class="text-4xl font-bold text-navy mb-6">₹2499</p>
+            <ul class="space-y-4 mb-8 text-sm text-navy/70 flex-grow">
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Everything in Tier Two</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Domain & hosting assistance</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Priority support & updates</span>
+              </li>
+              <li class="tier-li flex items-start gap-3">
+                <span class="material-symbols-outlined text-[18px] text-navy/30"
+                  >check_circle</span
+                >
+                <span>Technical setup handled</span>
+              </li>
+            </ul>
+            <p class="text-[11px] text-transparent italic mb-8 select-none">
+              —
+            </p>
+            <button
+              onclick="scrollToContact()"
+              class="btn-press w-full py-4 rounded-xl bg-[#e5e0d9] text-navy font-bold text-xs uppercase tracking-widest hover:bg-navy hover:text-white transition-all duration-300"
+            >
+              Check Eligibility & Quote
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEAD SECTION -->
+      <section
+        id="contact-section"
+        class="py-12 md:py-20 border-y border-navy/5 relative overflow-hidden bg-background-light/30"
+      >
+        <div
+          class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none"
+          style="
+            background-image: radial-gradient(#0a2143 1px, transparent 1px);
+            background-size: 32px 32px;
+          "
+        ></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="flex flex-col items-start text-left">
+              <div
+                class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy text-primary mb-8 animate-bounce"
+              >
+                <span class="material-symbols-outlined text-3xl"
+                  >hourglass_top</span
+                >
+              </div>
+              <h2 class="font-display text-4xl md:text-5xl text-navy mb-6">
+                Secure Your Placement
+              </h2>
+              <p
+                class="text-navy/70 mb-8 text-lg leading-relaxed max-w-lg font-light"
+              >
+                Due to the bespoke nature of our service, we accept a limited
+                number of clients per quarter.
+              </p>
+              <form
+                class="w-full max-w-md flex flex-col gap-4"
+                onsubmit="event.preventDefault()"
+              >
+                <input
+                  id="top-lead-email"
+                  class="w-full h-14 bg-white/60 border border-navy/10 px-6 text-navy rounded-xl text-lg outline-none focus:ring-2 focus:ring-navy focus:bg-white transition-all input-focus-effect"
+                  placeholder="Enter your email address..."
+                  required
+                  type="email"
+                />
+                <button
+                  id="top-lead-btn"
+                  class="btn-press h-14 px-8 bg-navy text-primary font-bold rounded-xl hover:shadow-premium transition-all"
+                  type="button"
+                >
+                  Check Availability
+                </button>
+              </form>
+            </div>
+
+            <div
+              class="relative bg-white/80 backdrop-blur-sm p-8 md:p-12 rounded-3xl border border-white shadow-glass hover:shadow-premium transition-all duration-700"
+            >
+              <div class="flex items-center gap-5 mb-10">
+                <div
+                  class="w-14 h-14 rounded-2xl bg-whatsapp flex items-center justify-center text-white transition-transform duration-500 hover:rotate-[360deg] shadow-sm"
+                >
+                  <!-- Official WhatsApp SVG -->
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 0C5.37258 0 0 5.37258 0 12C0 14.2493 0.618648 16.3536 1.6953 18.1587L0.111816 23.8882L6.03513 22.3486C7.81845 23.398 9.84064 24 12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0ZM18.2423 17.0708C17.9942 17.7712 16.8188 18.3308 16.2731 18.4116C15.9004 18.4674 15.4162 18.4984 14.8821 18.3308C13.5651 17.915 11.8385 17.027 10.4101 15.6048C8.98165 14.1825 8.13621 12.4433 7.7698 11.1392C7.62013 10.6051 7.69411 10.1214 7.78164 9.76116C7.91255 9.22709 8.52119 8.10931 9.22013 7.86084C9.46824 7.7738 9.74104 7.749 9.98915 7.749C10.1755 7.749 10.3618 7.76141 10.5109 7.76762C10.7469 7.78003 10.9456 7.79244 11.107 8.15264C11.3182 8.63695 11.8274 9.89133 11.8895 10.0218C11.9516 10.1521 12.0137 10.2825 11.9268 10.4564C11.8398 10.6303 11.7777 10.7297 11.6535 10.8787C11.5293 11.0277 11.3927 11.1396 11.2685 11.2948C11.1567 11.4315 11.0263 11.5805 11.1753 11.8413C11.3182 12.102 11.8336 12.9341 12.5851 13.605C13.5539 14.4744 14.3488 14.7538 14.6593 14.8842C14.9201 14.996 15.0816 14.9712 15.2307 14.8159C15.3797 14.6606 15.8641 14.077 16.0256 13.841C16.187 13.605 16.3609 13.6547 16.5969 13.7417C16.8329 13.8286 18.0874 14.45 18.3358 14.5742C18.5842 14.6984 18.7457 14.7605 18.8078 14.8723C18.8699 14.984 18.8699 15.4933 18.6215 16.1951C18.3731 16.8968 18.2423 17.0708 18.2423 17.0708Z"
+                      fill="white"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-2xl text-navy leading-none mb-2">
+                    Quick Confirmation
+                  </h3>
+                  <p
+                    class="text-[10px] font-bold text-navy/40 uppercase tracking-[0.3em] leading-none"
+                  >
+                    VIA WHATSAPP
+                  </p>
+                </div>
+              </div>
+              <form class="space-y-6" onsubmit="event.preventDefault()">
+                <div class="space-y-1.5">
+                  <label class="text-sm font-medium text-navy/80 ml-1"
+                    >Full Name</label
+                  >
+                  <input
+                    id="det-name"
+                    class="w-full h-12 bg-white border border-gray-200 rounded-xl px-4 focus:ring-2 focus:ring-navy outline-none transition-all input-focus-effect"
+                    placeholder="e.g. Eleanor Rigby"
+                    type="text"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-sm font-medium text-navy/80 ml-1"
+                    >Professional Role</label
+                  >
+                  <input
+                    id="det-role"
+                    class="w-full h-12 bg-white border border-gray-200 rounded-xl px-4 focus:ring-2 focus:ring-navy outline-none transition-all input-focus-effect"
+                    placeholder="e.g. Student or Freelancer"
+                    type="text"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-sm font-medium text-navy/80 ml-1"
+                    >WhatsApp Phone Number</label
+                  >
+                  <input
+                    id="det-phone"
+                    class="w-full h-12 bg-white border border-gray-200 rounded-xl px-4 focus:ring-2 focus:ring-navy outline-none transition-all input-focus-effect"
+                    placeholder="e.g. +91 98765 43210"
+                    type="tel"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-sm font-medium text-navy/80 ml-1"
+                    >Why do you need the website for?</label
+                  >
+                  <input
+                    id="det-purpose"
+                    class="w-full h-12 bg-white border border-gray-200 rounded-xl px-4 focus:ring-2 focus:ring-navy outline-none transition-all input-focus-effect"
+                    placeholder="e.g. Portfolio, Job Applications, etc."
+                    type="text"
+                  />
+                </div>
+                <button
+                  id="det-submit-btn"
+                  type="button"
+                  class="btn-press w-full h-16 mt-4 bg-[#b39371]-white font-bold rounded-2xl hover:bg-navy hover:text-primary transition-all duration-300 flex items-center justify-center gap-4 shadow-md"
+                >
+                  <span class="material-symbols-outlined">send</span>
+                  <span>Confirm Interest</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col md:flex-row justify-between items-center gap-6 pt-12 pb-12 border-t border-navy/10"
+      >
+        <div
+          class="flex items-center gap-2 opacity-50 transition-opacity hover:opacity-100"
+        >
+          <span class="material-symbols-outlined text-xl">diamond</span>
+          <span class="font-display font-bold text-lg">BYP</span>
+        </div>
+        <p class="text-xs text-navy/40 font-light tracking-widest">
+          © 2025 BUILDYOURPORTFOLIO. ALL RIGHTS RESERVED.
+        </p>
+      </footer>
+    </main>
+
+    <!-- FLOATING WHATSAPP BUTTON (ENHANCED PING) -->
+    <a
+      id="floating-wa"
+      class="fixed bottom-8 right-8 z-50 group btn-press"
+      href="https://wa.me/911234567890"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div
+        class="absolute inset-0 rounded-full bg-whatsapp/40 animate-ping"
+      ></div>
+      <div
+        class="relative w-16 h-16 bg-whatsapp rounded-full shadow-premium flex items-center justify-center text-white transition-all duration-500 hover:rotate-[360deg] hover:scale-110"
+      >
+        <!-- Official WhatsApp SVG -->
+        <svg
+          width="34"
+          height="34"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M12 0C5.37258 0 0 5.37258 0 12C0 14.2493 0.618648 16.3536 1.6953 18.1587L0.111816 23.8882L6.03513 22.3486C7.81845 23.398 9.84064 24 12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0ZM18.2423 17.0708C17.9942 17.7712 16.8188 18.3308 16.2731 18.4116C15.9004 18.4674 15.4162 18.4984 14.8821 18.3308C13.5651 17.915 11.8385 17.027 10.4101 15.6048C8.98165 14.1825 8.13621 12.4433 7.7698 11.1392C7.62013 10.6051 7.69411 10.1214 7.78164 9.76116C7.91255 9.22709 8.52119 8.10931 9.22013 7.86084C9.46824 7.7738 9.74104 7.749 9.98915 7.749C10.1755 7.749 10.3618 7.76141 10.5109 7.76762C10.7469 7.78003 10.9456 7.79244 11.107 8.15264C11.3182 8.63695 11.8274 9.89133 11.8895 10.0218C11.9516 10.1521 12.0137 10.2825 11.9268 10.4564C11.8398 10.6303 11.7777 10.7297 11.6535 10.8787C11.5293 11.0277 11.3927 11.1396 11.2685 11.2948C11.1567 11.4315 11.0263 11.5805 11.1753 11.8413C11.3182 12.102 11.8336 12.9341 12.5851 13.605C13.5539 14.4744 14.3488 14.7538 14.6593 14.8842C14.9201 14.996 15.0816 14.9712 15.2307 14.8159C15.3797 14.6606 15.8641 14.077 16.0256 13.841C16.187 13.605 16.3609 13.6547 16.5969 13.7417C16.8329 13.8286 18.0874 14.45 18.3358 14.5742C18.5842 14.6984 18.7457 14.7605 18.8078 14.8723C18.8699 14.984 18.8699 15.4933 18.6215 16.1951C18.3731 16.8968 18.2423 17.0708 18.2423 17.0708Z"
+            fill="white"
+          />
+        </svg>
+      </div>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // --- SQUARES BACKGROUND (Core Animation) ---
+      const canvas = document.getElementById("squaresCanvas");
+      const ctx = canvas.getContext("2d");
+      let width, height;
+      const squareSize = 100;
+      const borderColor = "#999";
+      const hoverFillColor = "#ffffff";
+      let mouse = { x: -1000, y: -1000 };
+
+      function initCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      window.addEventListener("resize", initCanvas);
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function drawSquares(time) {
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 0.5;
+        const offset = (time * 0.05) % squareSize;
+
+        for (let x = -squareSize; x < width + squareSize; x += squareSize) {
+          for (let y = -squareSize; y < height + squareSize; y += squareSize) {
+            const posX = x + offset;
+            const posY = y + offset;
+            if (
+              mouse.x > posX &&
+              mouse.x < posX + squareSize &&
+              mouse.y > posY &&
+              mouse.y < posY + squareSize
+            ) {
+              ctx.fillStyle = hoverFillColor;
+              ctx.globalAlpha = 0.3;
+              ctx.fillRect(posX, posY, squareSize, squareSize);
+              ctx.globalAlpha = 1.0;
+            }
+            ctx.strokeRect(posX, posY, squareSize, squareSize);
+          }
+        }
+        requestAnimationFrame(drawSquares);
+      }
+      initCanvas();
+      drawSquares(0);
+
+      // --- ENHANCED ANIMATIONS (GSAP) ---
+      window.onload = () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const tl = gsap.timeline();
+        tl.to("#main-nav", { y: 0, opacity: 1, duration: 1, ease: "expo.out" })
+          .to(
+            "#hero-card",
+            { y: 0, opacity: 1, duration: 1.4, ease: "power4.out" },
+            "-=0.6",
+          )
+          .to(
+            ".hero-text",
+            { opacity: 1, y: 0, stagger: 0.2, duration: 1, ease: "power3.out" },
+            "-=0.8",
+          );
+
+        // Magnetic Button Effect
+        const magBtn = document.getElementById("magnetic-btn");
+        magBtn.addEventListener("mousemove", (e) => {
+          const rect = magBtn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.35;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.35;
+          gsap.to(magBtn, { x: x, y: y, duration: 0.3, ease: "power2.out" });
+        });
+        magBtn.addEventListener("mouseleave", () => {
+          gsap.to(magBtn, {
+            x: 0,
+            y: 0,
+            duration: 0.6,
+            ease: "elastic.out(1, 0.3)",
+          });
+        });
+
+        // Tier Cards Reveal with staggered list items
+        gsap.to(".tier-card", {
+          opacity: 1,
+          y: 0,
+          stagger: 0.2,
+          duration: 1.2,
+          ease: "power4.out",
+          scrollTrigger: { trigger: ".tier-card", start: "top 80%" },
+          onComplete: () => {
+            gsap.to(".tier-li", {
+              opacity: 1,
+              x: 0,
+              stagger: 0.05,
+              duration: 0.8,
+              ease: "power2.out",
+            });
+          },
+        });
+
+        // Tier Card Tilt Interaction
+        document.querySelectorAll(".tier-card").forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            gsap.to(card, {
+              rotationY: x * 10,
+              rotationX: -y * 10,
+              perspective: 1000,
+              duration: 0.4,
+            });
+          });
+          card.addEventListener("mouseleave", () => {
+            gsap.to(card, {
+              rotationY: 0,
+              rotationX: 0,
+              duration: 0.8,
+              ease: "power3.out",
+            });
+          });
+        });
+
+        // Standard Reveal Elements
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) entry.target.classList.add("active");
+            });
+          },
+          { threshold: 0.1 },
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => observer.observe(el));
+      };
+
+      // --- CORE LOGIC (SUPABASE) ---
+      const supabaseUrl = "https://goyrmybkazwsuiitgtbs.supabase.co";
+      const supabaseKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdveXJteWJrYXp3c3VpaXRndGJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg4MjcxNjMsImV4cCI6MjA4NDQwMzE2M30.OWt-2vn_TT7rlhwk1h1bTpfQ60CMjpdhv9JQ3XNTtTE";
+      const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+      function scrollToContact() {
+        document
+          .getElementById("contact-section")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      const topLeadBtn = document.getElementById("top-lead-btn");
+      topLeadBtn.addEventListener("click", async () => {
+        const emailInput = document.getElementById("top-lead-email");
+        const email = emailInput.value.trim();
+        if (!email || !email.includes("@"))
+          return alert("Valid email required.");
+        topLeadBtn.disabled = true;
+        topLeadBtn.innerText = "Processing...";
+        const { error } = await _supabase
+          .from("availability_leads")
+          .insert([{ email }]);
+        if (error) alert("Error: " + error.message);
+        else {
+          alert("Interest recorded!");
+          emailInput.value = "";
+        }
+        topLeadBtn.disabled = false;
+        topLeadBtn.innerText = "Check Availability";
+      });
+
+      const detSubmitBtn = document.getElementById("det-submit-btn");
+      detSubmitBtn.addEventListener("click", async () => {
+        const name = document.getElementById("det-name").value.trim();
+        const phone = document.getElementById("det-phone").value.trim();
+        const purpose = document.getElementById("det-purpose").value.trim();
+        const role = document.getElementById("det-role").value.trim();
+
+        if (!name || !phone || !purpose || !role)
+          return alert("Fill all details.");
+
+        detSubmitBtn.disabled = true;
+        detSubmitBtn.innerText = "Saving...";
+        const { error } = await _supabase
+          .from("professional_inquiries")
+          .insert([
+            {
+              full_name: name,
+              professional_role: role,
+              phone_number: phone,
+              purpose,
+            },
+          ]);
+
+        if (error) {
+          alert("Error: " + error.message);
+          detSubmitBtn.disabled = false;
+          return;
+        }
+
+        const whatsappUrl = `https://wa.me/911234567890?text=${encodeURIComponent(`BuildYourPortfolio Interest Confirmation\n\nName: ${name}\nRole: ${role}\nPurpose: ${purpose}`)}`;
+        window.open(whatsappUrl, "_blank");
+        detSubmitBtn.disabled = false;
+        detSubmitBtn.innerHTML = `<span class="material-symbols-outlined">send</span><span>Confirm Interest</span>`;
+      });
+    </script>
+  </body>
+</html>
